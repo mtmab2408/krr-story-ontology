@@ -1,0 +1,45 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+@prefix space: <https://example.org/krr/story/space#> .
+@prefix rcc: <https://purl.org/region/rcc8/> .
+
+<https://example.org/krr/story/space> a owl:Ontology ;
+    rdfs:label "Story plot ontology – space module"@en ;
+    rdfs:comment "Spatial relations module aligned with the provided RCC8 ontology."@en ;
+    owl:imports <https://purl.org/region/rcc8/> ;
+    dct:creator "Muhammad Talha with AI assistance" ;
+    dct:created "2026-04-05"^^xsd:date .
+
+space:SpatialRegion a owl:Class ;
+    owl:equivalentClass rcc:Region ;
+    rdfs:label "spatial region"@en ;
+    rdfs:comment "Alias class aligned with rcc:Region."@en .
+
+rcc:dc a owl:SymmetricProperty .
+
+rcc:ec a owl:SymmetricProperty .
+
+rcc:po a owl:SymmetricProperty .
+
+rcc:eq a owl:SymmetricProperty, owl:TransitiveProperty .
+rcc:tpp owl:inverseOf rcc:tppi .
+rcc:ntpp owl:inverseOf rcc:ntppi .
+rcc:tpp rdfs:subPropertyOf space:properPartOf .
+rcc:ntpp rdfs:subPropertyOf space:properPartOf .
+
+space:partOf a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "part of"@en ;
+    rdfs:comment "Generic transitive part-of relation between spatial regions."@en ;
+    rdfs:domain space:SpatialRegion ;
+    rdfs:range space:SpatialRegion .
+
+space:properPartOf a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:subPropertyOf space:partOf ;
+    rdfs:label "proper part of"@en ;
+    rdfs:comment "Strict spatial inclusion relation."@en ;
+    rdfs:domain space:SpatialRegion ;
+    rdfs:range space:SpatialRegion .

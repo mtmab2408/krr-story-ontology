@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri name="http://purl.org/family/" uri="fo.ttl"/>
+    <uri name="http://purl.org/meo/" uri="meo.ttl"/>
+    <uri name="https://purl.org/region/rcc8/" uri="rcc.ttl"/>
+    <uri name="https://example.org/krr/story/family" uri="family.ttl"/>
+    <uri name="https://purl.org/social/relations/" uri="social.ttl"/>
+    <uri name="https://example.org/krr/story/space" uri="space.ttl"/>
+    <uri name="https://example.org/krr/story/location" uri="place.ttl"/>
+    <uri name="https://example.org/krr/story/time" uri="time.ttl"/>
+    <uri name="https://example.org/krr/story/event" uri="event.ttl"/>
+    <uri name="https://example.org/krr/story/action" uri="action.ttl"/>
+    <uri name="https://example.org/krr/story/plot" uri="plot.ttl"/>
+</catalog>

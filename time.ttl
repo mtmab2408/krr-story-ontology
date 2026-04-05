@@ -1,0 +1,85 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+
+@prefix st: <https://example.org/krr/story/time#> .
+
+<https://example.org/krr/story/time> a owl:Ontology ;
+    rdfs:label "Story plot ontology – time module"@en ;
+    rdfs:comment "Temporal entities and Allen-style relations, with lightweight alignment to W3C Time."@en ;
+    dct:creator "Muhammad Talha with AI assistance" ;
+    dct:created "2026-04-05"^^xsd:date .
+
+st:TemporalEntity a owl:Class ;
+    rdfs:label "temporal entity"@en .
+
+st:Instant a owl:Class ;
+    rdfs:subClassOf st:TemporalEntity, time:Instant ;
+    rdfs:label "instant"@en .
+
+st:Interval a owl:Class ;
+    rdfs:subClassOf st:TemporalEntity, time:Interval ;
+    rdfs:label "interval"@en .
+
+st:before a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "before"@en ;
+    rdfs:domain st:TemporalEntity ;
+    rdfs:range st:TemporalEntity ;
+    owl:inverseOf st:after .
+
+st:after a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "after"@en ;
+    rdfs:domain st:TemporalEntity ;
+    rdfs:range st:TemporalEntity .
+
+st:meets a owl:ObjectProperty ;
+    rdfs:label "meets"@en ;
+    rdfs:domain st:Interval ;
+    rdfs:range st:Interval ;
+    owl:inverseOf st:metBy .
+
+st:metBy a owl:ObjectProperty ;
+    rdfs:label "met by"@en ;
+    rdfs:domain st:Interval ;
+    rdfs:range st:Interval .
+
+st:overlaps a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "overlaps"@en ;
+    rdfs:domain st:Interval ;
+    rdfs:range st:Interval .
+
+st:during a owl:ObjectProperty ;
+    rdfs:label "during"@en ;
+    rdfs:domain st:Interval ;
+    rdfs:range st:Interval ;
+    owl:inverseOf st:containsInterval .
+
+st:containsInterval a owl:ObjectProperty ;
+    rdfs:label "contains interval"@en ;
+    rdfs:domain st:Interval ;
+    rdfs:range st:Interval .
+
+st:starts a owl:ObjectProperty ;
+    rdfs:label "starts"@en ;
+    rdfs:domain st:Interval ;
+    rdfs:range st:Interval ;
+    owl:inverseOf st:startedBy .
+
+st:startedBy a owl:ObjectProperty ;
+    rdfs:label "started by"@en ;
+    rdfs:domain st:Interval ;
+    rdfs:range st:Interval .
+
+st:finishes a owl:ObjectProperty ;
+    rdfs:label "finishes"@en ;
+    rdfs:domain st:Interval ;
+    rdfs:range st:Interval ;
+    owl:inverseOf st:finishedBy .
+
+st:finishedBy a owl:ObjectProperty ;
+    rdfs:label "finished by"@en ;
+    rdfs:domain st:Interval ;
+    rdfs:range st:Interval .

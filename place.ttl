@@ -1,0 +1,93 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+@prefix loc: <https://example.org/krr/story/location#> .
+@prefix space: <https://example.org/krr/story/space#> .
+@prefix rcc: <https://purl.org/region/rcc8/> .
+
+<https://example.org/krr/story/location> a owl:Ontology ;
+    rdfs:label "Story plot ontology – place module"@en ;
+    rdfs:comment "Place hierarchy and spatial shortcuts for story worlds."@en ;
+    owl:imports <https://example.org/krr/story/space> ;
+    dct:creator "Muhammad Talha with AI assistance" ;
+    dct:created "2026-04-05"^^xsd:date .
+
+loc:Place a owl:Class ;
+    rdfs:subClassOf space:SpatialRegion ;
+    rdfs:label "place"@en ;
+    rdfs:comment "Any spatially relevant place in a story."@en .
+
+loc:Settlement a owl:Class ;
+    rdfs:subClassOf loc:Place ;
+    rdfs:label "settlement"@en ;
+    rdfs:comment "A place of sustained habitation."@en .
+
+loc:City a owl:Class ;
+    rdfs:subClassOf loc:Settlement ;
+    rdfs:label "city"@en .
+
+loc:Fortress a owl:Class ;
+    rdfs:subClassOf loc:Settlement ;
+    rdfs:label "fortress"@en .
+
+loc:WildArea a owl:Class ;
+    rdfs:subClassOf loc:Place ;
+    rdfs:label "wild area"@en .
+
+loc:WoodedArea a owl:Class ;
+    rdfs:subClassOf loc:WildArea ;
+    rdfs:label "wooded area"@en .
+
+loc:Forest a owl:Class ;
+    rdfs:subClassOf loc:WoodedArea ;
+    rdfs:label "forest"@en .
+
+loc:River a owl:Class ;
+    rdfs:subClassOf loc:Place ;
+    rdfs:label "river"@en .
+
+loc:Bridge a owl:Class ;
+    rdfs:subClassOf loc:Place ;
+    rdfs:label "bridge"@en .
+
+loc:Settlement owl:disjointWith loc:WildArea .
+
+loc:isPartOf a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:subPropertyOf space:partOf ;
+    rdfs:label "is part of"@en ;
+    rdfs:comment "Generic place containment relation."@en ;
+    rdfs:domain loc:Place ;
+    rdfs:range loc:Place .
+
+loc:hasSubPlace a owl:ObjectProperty ;
+    owl:inverseOf loc:isPartOf ;
+    rdfs:label "has subplace"@en ;
+    rdfs:domain loc:Place ;
+    rdfs:range loc:Place .
+
+loc:disconnectedFrom a owl:ObjectProperty, owl:SymmetricProperty ;
+    owl:equivalentProperty rcc:dc ;
+    rdfs:label "disconnected from"@en ;
+    rdfs:domain loc:Place ;
+    rdfs:range loc:Place .
+
+loc:externallyConnectedTo a owl:ObjectProperty, owl:SymmetricProperty ;
+    owl:equivalentProperty rcc:ec ;
+    rdfs:label "externally connected to"@en ;
+    rdfs:domain loc:Place ;
+    rdfs:range loc:Place .
+
+loc:overlapsPlace a owl:ObjectProperty, owl:SymmetricProperty ;
+    owl:equivalentProperty rcc:po ;
+    rdfs:label "overlaps place"@en ;
+    rdfs:domain loc:Place ;
+    rdfs:range loc:Place .
+
+loc:isStrictlyInside a owl:ObjectProperty ;
+    owl:equivalentProperty rcc:ntpp ;
+    rdfs:label "is strictly inside"@en ;
+    rdfs:domain loc:Place ;
+    rdfs:range loc:Place .

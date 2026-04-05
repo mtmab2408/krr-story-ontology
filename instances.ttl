@@ -1,0 +1,227 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+@prefix inst: <https://example.org/krr/story/instances#> .
+@prefix fo: <http://purl.org/family/> .
+@prefix meo: <http://purl.org/meo/> .
+@prefix fam: <https://example.org/krr/story/family#> .
+@prefix soc: <https://purl.org/social/relations/> .
+@prefix space: <https://example.org/krr/story/space#> .
+@prefix loc: <https://example.org/krr/story/location#> .
+@prefix st: <https://example.org/krr/story/time#> .
+@prefix ev: <https://example.org/krr/story/event#> .
+@prefix act: <https://example.org/krr/story/action#> .
+@prefix plot: <https://example.org/krr/story/plot#> .
+
+<https://example.org/krr/story/instances> a owl:Ontology ;
+    rdfs:label "Story plot ontology - instance data"@en ;
+    rdfs:comment "Concrete example data instantiating family, social, place, time, event, action, and plot modules."@en ;
+    owl:imports
+        <https://example.org/krr/story/family>,
+        <https://purl.org/social/relations/>,
+        <https://example.org/krr/story/space>,
+        <https://example.org/krr/story/location>,
+        <https://example.org/krr/story/time>,
+        <https://example.org/krr/story/event>,
+        <https://example.org/krr/story/action>,
+        <https://example.org/krr/story/plot>,
+        <http://purl.org/family/>,
+        <http://purl.org/meo/> ;
+    dct:creator "Muhammad Talha with AI assistance" ;
+    dct:created "2026-04-05"^^xsd:date .
+
+# Story and narrative structure
+inst:storyChildrenOfHurin a plot:Story, owl:NamedIndividual ;
+    rdfs:label "Children of Hurin (compact model)"@en ;
+    plot:hasBeginningEvent inst:birthTurin ;
+    plot:hasClimaxEvent inst:fallOfNargothrond ;
+    plot:hasEndingEvent inst:deathGlaurung ;
+    plot:hasNarrativePart inst:chapter1, inst:chapter2, inst:sceneClimax, inst:sceneResolution .
+
+inst:chapter1 a plot:Chapter, owl:NamedIndividual ;
+    rdfs:label "Chapter 1 - Early life"@en ;
+    plot:focusesOnEvent inst:birthTurin .
+
+inst:chapter2 a plot:Chapter, owl:NamedIndividual ;
+    rdfs:label "Chapter 2 - Exile and journey"@en ;
+    plot:focusesOnEvent inst:journeyToDoriath .
+
+inst:sceneClimax a plot:Climax, owl:NamedIndividual ;
+    rdfs:label "Climax scene"@en ;
+    plot:focusesOnEvent inst:fallOfNargothrond .
+
+inst:sceneResolution a plot:Resolution, owl:NamedIndividual ;
+    rdfs:label "Resolution scene"@en ;
+    plot:focusesOnEvent inst:deathGlaurung .
+
+inst:chapter1 plot:narrativelyPrecedes inst:chapter2 .
+inst:chapter2 plot:narrativelyPrecedes inst:sceneClimax .
+inst:sceneClimax plot:narrativelyPrecedes inst:sceneResolution .
+
+# Characters
+inst:hurin a meo:Adan, soc:Character, owl:NamedIndividual ;
+    rdfs:label "Hurin"@en .
+
+inst:morwen a meo:Adan, soc:Character, owl:NamedIndividual ;
+    rdfs:label "Morwen"@en .
+
+inst:turin a meo:Adan, soc:Character, owl:NamedIndividual ;
+    rdfs:label "Turin"@en .
+
+inst:nienor a meo:Adan, soc:Character, owl:NamedIndividual ;
+    rdfs:label "Nienor"@en .
+
+inst:beleg a meo:Elda, soc:Character, owl:NamedIndividual ;
+    rdfs:label "Beleg"@en .
+
+inst:glaurung a meo:Lócë, soc:Character, owl:NamedIndividual ;
+    rdfs:label "Glaurung"@en .
+
+# Family and social relations
+inst:hurin fo:isMarriedTo inst:morwen .
+inst:hurin fo:isAParentOf inst:turin, inst:nienor .
+inst:morwen fo:isAParentOf inst:turin, inst:nienor .
+inst:turin fo:isASiblingOf inst:nienor .
+
+inst:beleg soc:friendOf inst:turin .
+inst:turin soc:allyOf inst:beleg .
+inst:glaurung soc:enemyOf inst:turin, inst:nienor .
+inst:turin soc:swornTo inst:hurin .
+
+# Places and spatial relations
+inst:beleriand a loc:Place, loc:WildArea, space:SpatialRegion, owl:NamedIndividual ;
+    rdfs:label "Beleriand"@en .
+
+inst:dorLomin a loc:Settlement, loc:Fortress, owl:NamedIndividual ;
+    rdfs:label "Dor-lomin"@en ;
+    loc:isPartOf inst:beleriand .
+
+inst:doriath a loc:Forest, owl:NamedIndividual ;
+    rdfs:label "Doriath"@en ;
+    loc:isPartOf inst:beleriand ;
+    loc:externallyConnectedTo inst:brethil .
+
+inst:brethil a loc:Forest, owl:NamedIndividual ;
+    rdfs:label "Brethil"@en ;
+    loc:isPartOf inst:beleriand .
+
+inst:nargothrond a loc:Fortress, owl:NamedIndividual ;
+    rdfs:label "Nargothrond"@en ;
+    loc:isPartOf inst:beleriand .
+
+inst:angband a loc:Fortress, owl:NamedIndividual ;
+    rdfs:label "Angband"@en ;
+    loc:disconnectedFrom inst:doriath, inst:nargothrond .
+
+inst:cabedNaeramarth a loc:Bridge, owl:NamedIndividual ;
+    rdfs:label "Cabed Naeramarth"@en ;
+    loc:isPartOf inst:brethil .
+
+# Time intervals and temporal links
+inst:tBirth a st:Interval, owl:NamedIndividual ;
+    rdfs:label "Birth interval"@en .
+
+inst:tJourney a st:Interval, owl:NamedIndividual ;
+    rdfs:label "Journey interval"@en .
+
+inst:tMeeting a st:Interval, owl:NamedIndividual ;
+    rdfs:label "Meeting interval"@en .
+
+inst:tBattle a st:Interval, owl:NamedIndividual ;
+    rdfs:label "Battle interval"@en .
+
+inst:tDeath a st:Interval, owl:NamedIndividual ;
+    rdfs:label "Death interval"@en .
+
+inst:tImpossible a st:Interval, owl:NamedIndividual ;
+    rdfs:label "Artificial overlap check interval"@en .
+
+inst:tBirth st:before inst:tJourney .
+inst:tJourney st:before inst:tMeeting .
+inst:tMeeting st:before inst:tBattle .
+inst:tBattle st:before inst:tDeath .
+
+# Events
+inst:birthTurin a ev:BirthEvent, owl:NamedIndividual ;
+    rdfs:label "Birth of Turin"@en ;
+    ev:hasParticipant inst:turin, inst:hurin, inst:morwen ;
+    ev:hasPatient inst:turin ;
+    ev:occursAt inst:dorLomin ;
+    ev:hasTemporalExtent inst:tBirth ;
+    ev:describedInStory inst:storyChildrenOfHurin .
+
+inst:journeyToDoriath a ev:Journey, ev:TravelEvent, owl:NamedIndividual ;
+    rdfs:label "Journey to Doriath"@en ;
+    ev:hasParticipant inst:turin ;
+    ev:hasMainAgent inst:turin ;
+    ev:hasSourcePlace inst:dorLomin ;
+    ev:hasDestinationPlace inst:doriath ;
+    ev:hasTemporalExtent inst:tJourney ;
+    ev:describedInStory inst:storyChildrenOfHurin .
+
+inst:meetingBelegTurin a ev:MeetingEvent, owl:NamedIndividual ;
+    rdfs:label "Meeting of Beleg and Turin"@en ;
+    ev:hasParticipant inst:beleg, inst:turin ;
+    ev:occursAt inst:doriath ;
+    ev:hasTemporalExtent inst:tMeeting ;
+    ev:describedInStory inst:storyChildrenOfHurin .
+
+inst:fallOfNargothrond a ev:Battle, owl:NamedIndividual ;
+    rdfs:label "Fall of Nargothrond"@en ;
+    ev:hasParticipant inst:turin, inst:glaurung ;
+    ev:hasMainAgent inst:glaurung ;
+    ev:hasPatient inst:turin ;
+    ev:occursAt inst:nargothrond ;
+    ev:hasTemporalExtent inst:tBattle ;
+    ev:involvesItem inst:blackSword ;
+    ev:describedInStory inst:storyChildrenOfHurin .
+
+inst:deathGlaurung a ev:DeathEvent, owl:NamedIndividual ;
+    rdfs:label "Death of Glaurung"@en ;
+    ev:hasParticipant inst:turin, inst:glaurung ;
+    ev:hasMainAgent inst:turin ;
+    ev:hasPatient inst:glaurung ;
+    ev:occursAt inst:cabedNaeramarth ;
+    ev:hasTemporalExtent inst:tDeath ;
+    ev:involvesItem inst:blackSword ;
+    ev:describedInStory inst:storyChildrenOfHurin .
+
+inst:birthTurin ev:beforeEvent inst:journeyToDoriath .
+inst:journeyToDoriath ev:beforeEvent inst:meetingBelegTurin .
+inst:meetingBelegTurin ev:beforeEvent inst:fallOfNargothrond .
+inst:fallOfNargothrond ev:beforeEvent inst:deathGlaurung .
+
+# Actions and items
+inst:blackSword a owl:NamedIndividual ;
+    rdfs:label "Black Sword (Gurthang)"@en .
+
+inst:goalSlayDragon a owl:NamedIndividual ;
+    rdfs:label "Goal: slay the dragon"@en .
+
+inst:slayGlaurungAction a act:AttackAction, act:IntentionalAction, owl:NamedIndividual ;
+    rdfs:label "Action of slaying Glaurung"@en ;
+    act:intentionallyPerformedBy inst:turin ;
+    act:hasGoal inst:goalSlayDragon ;
+    act:hasInstrument inst:blackSword ;
+    ev:hasPatient inst:glaurung ;
+    ev:occursAt inst:cabedNaeramarth ;
+    ev:hasTemporalExtent inst:tDeath ;
+    ev:describedInStory inst:storyChildrenOfHurin ;
+    ev:subEventOf inst:deathGlaurung .
+
+# Deliberate data pattern for the competency question:
+# "Is it possible to be in location L1 and L2 at the same time?"
+inst:presenceConflictEventA a ev:MovementEvent, owl:NamedIndividual ;
+    rdfs:label "Presence conflict A"@en ;
+    ev:hasParticipant inst:turin ;
+    ev:occursAt inst:angband ;
+    ev:hasTemporalExtent inst:tImpossible .
+
+inst:presenceConflictEventB a ev:MovementEvent, owl:NamedIndividual ;
+    rdfs:label "Presence conflict B"@en ;
+    ev:hasParticipant inst:turin ;
+    ev:occursAt inst:doriath ;
+    ev:hasTemporalExtent inst:tImpossible .

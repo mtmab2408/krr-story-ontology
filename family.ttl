@@ -1,0 +1,71 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+@prefix fam: <https://example.org/krr/story/family#> .
+@prefix fo: <http://purl.org/family/> .
+@prefix meo: <http://purl.org/meo/> .
+
+<https://example.org/krr/story/family> a owl:Ontology ;
+    rdfs:label "Story plot ontology – family alignment module"@en ;
+    rdfs:comment "Alignment layer reusing the teacher-provided family ontology and adding convenience classes for competency questions."@en ;
+    owl:imports <http://purl.org/family/> ;
+    dct:creator "Muhammad Talha with AI assistance" ;
+    dct:created "2026-04-05"^^xsd:date .
+
+fam:KinshipParticipant a owl:Class ;
+    rdfs:label "kinship participant"@en ;
+    rdfs:comment "Any individual that can participate in family relations."@en .
+
+meo:Atan rdfs:subClassOf fam:KinshipParticipant .
+meo:Elda rdfs:subClassOf fam:KinshipParticipant .
+meo:Adan rdfs:subClassOf fam:KinshipParticipant .
+meo:Peredhel rdfs:subClassOf fam:KinshipParticipant .
+
+fam:Parent a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            fam:KinshipParticipant
+            [ a owl:Restriction ; owl:onProperty fo:isAParentOf ; owl:someValuesFrom fam:KinshipParticipant ]
+        )
+    ] ;
+    rdfs:label "parent"@en ;
+    rdfs:comment "A kinship participant that is parent of at least one other kinship participant."@en .
+
+fam:MarriedPerson a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            fam:KinshipParticipant
+            [ a owl:Restriction ; owl:onProperty fo:isMarriedTo ; owl:someValuesFrom fam:KinshipParticipant ]
+        )
+    ] ;
+    rdfs:label "married person"@en ;
+    rdfs:comment "A kinship participant who is married to someone."@en .
+
+fam:Sibling a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            fam:KinshipParticipant
+            [ a owl:Restriction ; owl:onProperty fo:isASiblingOf ; owl:someValuesFrom fam:KinshipParticipant ]
+        )
+    ] ;
+    rdfs:label "sibling"@en ;
+    rdfs:comment "A kinship participant who is asserted to be a sibling of someone else."@en .
+
+fam:hasRelative a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "has relative"@en ;
+    rdfs:comment "Generic kinship shortcut relation used for competency questions."@en ;
+    rdfs:domain fam:KinshipParticipant ;
+    rdfs:range fam:KinshipParticipant .
+
+fo:isAParentOf rdfs:subPropertyOf fam:hasRelative .
+fo:isAChildOf rdfs:subPropertyOf fam:hasRelative .
+fo:isASiblingOf rdfs:subPropertyOf fam:hasRelative .
+fo:isMarriedTo rdfs:subPropertyOf fam:hasRelative .
+fo:isAnAncestorOf rdfs:subPropertyOf fam:hasRelative .
+fo:isADescendentOf rdfs:subPropertyOf fam:hasRelative .

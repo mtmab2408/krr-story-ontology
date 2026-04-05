@@ -1,0 +1,77 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+@prefix plot: <https://example.org/krr/story/plot#> .
+@prefix ev: <https://example.org/krr/story/event#> .
+
+<https://example.org/krr/story/plot> a owl:Ontology ;
+    rdfs:label "Story plot ontology – plot structure module"@en ;
+    rdfs:comment "Narrative structure distinguished from in-world chronology."@en ;
+    owl:imports <https://example.org/krr/story/event> ;
+    dct:creator "Muhammad Talha with AI assistance" ;
+    dct:created "2026-04-05"^^xsd:date .
+
+plot:Story a owl:Class ;
+    rdfs:label "story"@en .
+
+plot:NarrativeUnit a owl:Class ;
+    rdfs:label "narrative unit"@en .
+
+plot:Scene a owl:Class ;
+    rdfs:subClassOf plot:NarrativeUnit ;
+    rdfs:label "scene"@en .
+
+plot:Chapter a owl:Class ;
+    rdfs:subClassOf plot:NarrativeUnit ;
+    rdfs:label "chapter"@en .
+
+plot:Climax a owl:Class ;
+    rdfs:subClassOf plot:Scene ;
+    rdfs:label "climax"@en .
+
+plot:Resolution a owl:Class ;
+    rdfs:subClassOf plot:Scene ;
+    rdfs:label "resolution"@en .
+
+plot:PlotTwist a owl:Class ;
+    rdfs:subClassOf plot:Scene ;
+    rdfs:label "plot twist"@en .
+
+plot:hasNarrativePart a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "has narrative part"@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range plot:NarrativeUnit ;
+    owl:inverseOf plot:partOfNarrative .
+
+plot:partOfNarrative a owl:ObjectProperty ;
+    rdfs:label "part of narrative"@en ;
+    rdfs:domain plot:NarrativeUnit ;
+    rdfs:range owl:Thing .
+
+plot:focusesOnEvent a owl:ObjectProperty ;
+    rdfs:label "focuses on event"@en ;
+    rdfs:domain plot:NarrativeUnit ;
+    rdfs:range ev:Event .
+
+plot:narrativelyPrecedes a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "narratively precedes"@en ;
+    rdfs:domain plot:NarrativeUnit ;
+    rdfs:range plot:NarrativeUnit .
+
+plot:hasBeginningEvent a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has beginning event"@en ;
+    rdfs:domain plot:Story ;
+    rdfs:range ev:Event .
+
+plot:hasClimaxEvent a owl:ObjectProperty ;
+    rdfs:label "has climax event"@en ;
+    rdfs:domain plot:Story ;
+    rdfs:range ev:Event .
+
+plot:hasEndingEvent a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has ending event"@en ;
+    rdfs:domain plot:Story ;
+    rdfs:range ev:Event .

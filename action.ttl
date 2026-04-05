@@ -1,0 +1,60 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+@prefix act: <https://example.org/krr/story/action#> .
+@prefix ev: <https://example.org/krr/story/event#> .
+@prefix soc: <https://purl.org/social/relations/> .
+
+<https://example.org/krr/story/action> a owl:Ontology ;
+    rdfs:label "Story plot ontology – action module"@en ;
+    rdfs:comment "Actions modelled as intentional events, following the homework request to discuss actions separately."@en ;
+    owl:imports <https://example.org/krr/story/event> ;
+    dct:creator "Muhammad Talha with AI assistance" ;
+    dct:created "2026-04-05"^^xsd:date .
+
+act:Action a owl:Class ;
+    rdfs:subClassOf ev:Event ;
+    rdfs:label "action"@en .
+
+act:AttackAction a owl:Class ;
+    rdfs:subClassOf act:Action, ev:ConflictEvent ;
+    rdfs:label "attack action"@en .
+
+act:PromiseAction a owl:Class ;
+    rdfs:subClassOf act:Action ;
+    rdfs:label "promise action"@en .
+
+act:RescueAction a owl:Class ;
+    rdfs:subClassOf act:Action ;
+    rdfs:label "rescue action"@en .
+
+act:intentionallyPerformedBy a owl:ObjectProperty ;
+    rdfs:subPropertyOf ev:hasMainAgent ;
+    rdfs:label "intentionally performed by"@en ;
+    rdfs:domain act:Action ;
+    rdfs:range soc:Character .
+
+act:hasGoal a owl:ObjectProperty ;
+    rdfs:label "has goal"@en ;
+    rdfs:domain act:Action ;
+    rdfs:range owl:Thing .
+
+act:hasInstrument a owl:ObjectProperty ;
+    rdfs:subPropertyOf ev:involvesItem ;
+    rdfs:label "has instrument"@en ;
+    rdfs:domain act:Action ;
+    rdfs:range owl:Thing .
+
+act:IntentionalAction a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            act:Action
+            [ a owl:Restriction ; owl:onProperty act:intentionallyPerformedBy ; owl:someValuesFrom soc:Character ]
+            [ a owl:Restriction ; owl:onProperty act:hasGoal ; owl:someValuesFrom owl:Thing ]
+        )
+    ] ;
+    rdfs:label "intentional action"@en .

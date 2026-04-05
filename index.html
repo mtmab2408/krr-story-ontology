@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KRR Story Plot Ontology - Documentation</title>
+  <style>
+    :root {
+      --ink: #1f2937;
+      --muted: #4b5563;
+      --accent: #0b6e4f;
+      --accent-soft: #e8f5ef;
+      --line: #d1d5db;
+      --bg: #ffffff;
+      --code-bg: #f3f4f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Georgia", "Times New Roman", serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 8px;
+      font-size: 2rem;
+    }
+    h2 {
+      margin-top: 28px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+      color: var(--accent);
+      font-size: 1.35rem;
+    }
+    h3 {
+      margin-top: 20px;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+    p, li { color: var(--ink); }
+    .meta {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    nav {
+      background: #f9fafb;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 16px 0 24px;
+    }
+    nav ul { margin: 8px 0 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f3f4f6; }
+    code, pre {
+      background: var(--code-bg);
+      border: 1px solid #e5e7eb;
+      border-radius: 4px;
+      font-family: "Consolas", "Menlo", monospace;
+    }
+    code {
+      padding: 1px 5px;
+      font-size: 0.92em;
+    }
+    pre {
+      padding: 10px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 8px 0 14px;
+    }
+    .box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      margin: 12px 0;
+    }
+    .small { color: var(--muted); font-size: 0.93rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>KRR Story Plot Ontology</h1>
+    <p class="meta">
+      Modular OWL ontology and instance dataset for story plot representation.<br>
+      Course: Knowledge Representation and Reasoning (KRR) - EMSE
+    </p>
+
+    <nav>
+      <strong>Contents</strong>
+      <ul>
+        <li><a href="#overview">1. Overview</a></li>
+        <li><a href="#architecture">2. Architecture and Imports</a></li>
+        <li><a href="#modules">3. Module Summary</a></li>
+        <li><a href="#instances">4. Instance Dataset</a></li>
+        <li><a href="#cqs">5. Competency Questions (DL Query)</a></li>
+        <li><a href="#testing">6. Protégé Testing Workflow</a></li>
+        <li><a href="#quality">7. Quality and Validation</a></li>
+        <li><a href="#ai">8. AI Usage</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="overview">1. Overview</h2>
+    <p>
+      This project models story-world entities and narrative structure using linked ontology modules.
+      The core design is event-centric: events connect participants, places, temporal extents, items,
+      and plot-level narrative units.
+    </p>
+    <div class="box">
+      The submission includes all required ontology modules, a concrete <code>instances.ttl</code> file,
+      and local import resolution via <code>catalog-v001.xml</code>.
+    </div>
+
+    <h2 id="architecture">2. Architecture and Imports</h2>
+    <pre>
+fo.ttl (family base)
+meo.ttl (imports fo)
+rcc.ttl (RCC base)
+    |
+space.ttl (imports rcc)
+place.ttl (imports space)
+
+family.ttl (imports fo)
+social.ttl (imports family, meo)
+time.ttl
+event.ttl (imports social, place, time)
+action.ttl (imports event)
+plot.ttl (imports event)
+
+instances.ttl (imports all required modules)
+    </pre>
+
+    <h2 id="modules">3. Module Summary</h2>
+    <table>
+      <tr>
+        <th>File</th>
+        <th>Main Scope</th>
+        <th>Representative Terms</th>
+      </tr>
+      <tr>
+        <td><code>family.ttl</code></td>
+        <td>Kinship alignment and shortcut relation</td>
+        <td><code>KinshipParticipant</code>, <code>Parent</code>, <code>MarriedPerson</code>, <code>hasRelative</code></td>
+      </tr>
+      <tr>
+        <td><code>social.ttl</code></td>
+        <td>Social relations beyond family</td>
+        <td><code>Character</code>, <code>friendOf</code>, <code>allyOf</code>, <code>enemyOf</code>, <code>serves</code></td>
+      </tr>
+      <tr>
+        <td><code>space.ttl</code> + <code>place.ttl</code></td>
+        <td>Spatial structure and place taxonomy</td>
+        <td><code>SpatialRegion</code>, <code>Place</code>, <code>Settlement</code>, <code>isPartOf</code>, <code>disconnectedFrom</code></td>
+      </tr>
+      <tr>
+        <td><code>time.ttl</code></td>
+        <td>Temporal entities and interval relations</td>
+        <td><code>Interval</code>, <code>before</code>, <code>after</code>, <code>during</code>, <code>overlaps</code></td>
+      </tr>
+      <tr>
+        <td><code>event.ttl</code></td>
+        <td>Central event model</td>
+        <td><code>Event</code>, <code>Journey</code>, <code>Battle</code>, <code>hasParticipant</code>, <code>occursAt</code>, <code>beforeEvent</code></td>
+      </tr>
+      <tr>
+        <td><code>action.ttl</code></td>
+        <td>Intentional actions as specialized events</td>
+        <td><code>Action</code>, <code>AttackAction</code>, <code>IntentionalAction</code>, <code>hasGoal</code>, <code>hasInstrument</code></td>
+      </tr>
+      <tr>
+        <td><code>plot.ttl</code></td>
+        <td>Narrative structure</td>
+        <td><code>Story</code>, <code>Chapter</code>, <code>Climax</code>, <code>hasEndingEvent</code>, <code>narrativelyPrecedes</code></td>
+      </tr>
+    </table>
+
+    <h2 id="instances">4. Instance Dataset</h2>
+    <p>
+      <code>instances.ttl</code> provides a coherent example graph including:
+    </p>
+    <ul>
+      <li>Characters: Hurin, Morwen, Turin, Nienor, Beleg, Glaurung</li>
+      <li>Family/social links: parenthood, marriage, sibling, alliance/enmity, sworn relation</li>
+      <li>Places: Angband, Doriath, Brethil, Nargothrond, Dor-lomin</li>
+      <li>Times and events: birth, journey, meeting, battle, death, temporal ordering</li>
+      <li>Action and item modeling: slaying action with goal and instrument</li>
+      <li>Plot structure: beginning/climax/ending event for a story instance</li>
+    </ul>
+
+    <h2 id="cqs">5. Competency Questions (DL Query)</h2>
+    <p class="small">
+      Use DL Query in Protégé with <code>Inferred</code> mode and <code>Instances</code> selected.
+    </p>
+    <table>
+      <tr>
+        <th>Competency Question</th>
+        <th>DL Query</th>
+      </tr>
+      <tr>
+        <td>Who is parent of Turin?</td>
+        <td><code>'is a parent of' value Turin</code></td>
+      </tr>
+      <tr>
+        <td>Who is married to Hurin?</td>
+        <td><code>'is married to' value Hurin</code></td>
+      </tr>
+      <tr>
+        <td>Who is relative of Turin?</td>
+        <td><code>'has relative' value Turin</code></td>
+      </tr>
+      <tr>
+        <td>Where did Turin go during the story?</td>
+        <td><code>inverse 'has destination place' some ('movement event' and ('has participant' value Turin))</code></td>
+      </tr>
+      <tr>
+        <td>Who was involved in Fall of Nargothrond?</td>
+        <td><code>'participates in' value 'Fall of Nargothrond'</code></td>
+      </tr>
+      <tr>
+        <td>Did Birth of Turin happen before Fall of Nargothrond?</td>
+        <td><code>{'Birth of Turin'} and ('before event' value 'Fall of Nargothrond')</code></td>
+      </tr>
+      <tr>
+        <td>Where did Death of Glaurung occur?</td>
+        <td><code>inverse 'occurs at' value 'Death of Glaurung'</code></td>
+      </tr>
+      <tr>
+        <td>Is same-time presence in Angband and Doriath detected?</td>
+        <td><code>('participates in' some (('occurs at' value Angband) and ('has temporal extent' value 'Artificial overlap check interval'))) and ('participates in' some (('occurs at' value Doriath) and ('has temporal extent' value 'Artificial overlap check interval')))</code></td>
+      </tr>
+      <tr>
+        <td>What event ends the story?</td>
+        <td><code>inverse 'has ending event' value 'Children of Hurin (compact model)'</code></td>
+      </tr>
+      <tr>
+        <td>What item was used in event/action?</td>
+        <td><code>inverse 'involves item' value 'Fall of Nargothrond'</code><br><code>inverse 'has instrument' value 'Action of slaying Glaurung'</code></td>
+      </tr>
+    </table>
+
+    <h2 id="testing">6. Protégé Testing Workflow</h2>
+    <ol>
+      <li>Open <code>instances.ttl</code>.</li>
+      <li>Keep <code>catalog-v001.xml</code> in the same folder.</li>
+      <li>Verify all imports resolve to local files in the Imports panel.</li>
+      <li>Select <code>Reasoner -> HermiT</code>, then <code>Start reasoner</code>.</li>
+      <li>Open <code>DL Query</code>, set mode to <code>Inferred</code>, select <code>Instances</code>.</li>
+      <li>Run queries from Section 5 and collect result screenshots if needed.</li>
+    </ol>
+
+    <h2 id="quality">7. Quality and Validation</h2>
+    <ul>
+      <li>All ontology and instance Turtle files parse successfully.</li>
+      <li>Import resolution is stable via <code>catalog-v001.xml</code>.</li>
+      <li>HermiT reasoning runs successfully on the integrated ontology.</li>
+      <li>DL queries are aligned with rendered labels visible in Protégé.</li>
+    </ul>
+
+    <h2 id="ai">8. AI Usage</h2>
+    <p>
+      AI assistance was used to refine ontology structure, repair OWL consistency issues, generate and clean instance data,
+      and draft competency testing queries and documentation. All outputs were manually reviewed and validated in Protégé.
+    </p>
+  </div>
+</body>
+</html>

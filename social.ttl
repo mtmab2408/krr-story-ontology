@@ -1,0 +1,106 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+@prefix soc: <https://purl.org/social/relations/> .
+@prefix fam: <https://example.org/krr/story/family#> .
+@prefix fo: <http://purl.org/family/> .
+@prefix meo: <http://purl.org/meo/> .
+
+<https://purl.org/social/relations/> a owl:Ontology ;
+    rdfs:label "Story plot ontology – social relations module"@en ;
+    rdfs:comment "Social relations complementing the family and Middle-earth ontologies."@en ;
+    owl:imports <https://example.org/krr/story/family>, <http://purl.org/meo/> ;
+    dct:creator "Muhammad Talha with AI assistance" ;
+    dct:created "2026-04-05"^^xsd:date .
+
+soc:Character a owl:Class ;
+    rdfs:subClassOf fam:KinshipParticipant ;
+    rdfs:label "character"@en ;
+    rdfs:comment "Named participant in the story world."@en .
+
+meo:Atan rdfs:subClassOf soc:Character .
+meo:Elda rdfs:subClassOf soc:Character .
+meo:Adan rdfs:subClassOf soc:Character .
+meo:Peredhel rdfs:subClassOf soc:Character .
+meo:Casar rdfs:subClassOf soc:Character .
+meo:Lócë rdfs:subClassOf soc:Character .
+meo:Maia rdfs:subClassOf soc:Character .
+meo:Vala rdfs:subClassOf soc:Character .
+
+soc:friendOf a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "friend of"@en ;
+    rdfs:comment "Mutual friendship relation between characters."@en ;
+    rdfs:domain soc:Character ;
+    rdfs:range soc:Character .
+
+soc:allyOf a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "ally of"@en ;
+    rdfs:comment "Cooperative relation between characters."@en ;
+    rdfs:domain soc:Character ;
+    rdfs:range soc:Character .
+
+soc:enemyOf a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "enemy of"@en ;
+    rdfs:comment "Hostile relation incompatible with friendship and alliance."@en ;
+    rdfs:domain soc:Character ;
+    rdfs:range soc:Character ;
+    owl:propertyDisjointWith soc:friendOf, soc:allyOf .
+
+soc:serves a owl:ObjectProperty ;
+    owl:equivalentProperty meo:served ;
+    rdfs:label "serves"@en ;
+    rdfs:comment "Subordinate-to-superior social relation. Aligned with meo:served."@en ;
+    rdfs:domain soc:Character ;
+    rdfs:range soc:Character ;
+    owl:inverseOf soc:lordOf .
+
+soc:lordOf a owl:ObjectProperty ;
+    rdfs:label "lord of"@en ;
+    rdfs:comment "Leadership relation inverse to serves."@en ;
+    rdfs:domain soc:Character ;
+    rdfs:range soc:Character .
+
+soc:swornTo a owl:ObjectProperty ;
+    rdfs:subPropertyOf soc:serves ;
+    rdfs:label "sworn to"@en ;
+    rdfs:comment "Oath-based service relation."@en ;
+    rdfs:domain soc:Character ;
+    rdfs:range soc:Character .
+
+soc:loves a owl:ObjectProperty ;
+    rdfs:label "loves"@en ;
+    rdfs:comment "Affective social relation, not assumed symmetric."@en ;
+    rdfs:domain soc:Character ;
+    rdfs:range soc:Character .
+
+soc:killed a owl:ObjectProperty ;
+    rdfs:label "killed"@en ;
+    rdfs:comment "Binary shortcut used in lecture examples to connect a killer to the killed character."@en ;
+    rdfs:domain soc:Character ;
+    rdfs:range soc:Character .
+
+soc:Leader a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            soc:Character
+            [ a owl:Restriction ; owl:onProperty soc:lordOf ; owl:someValuesFrom soc:Character ]
+        )
+    ] ;
+    rdfs:label "leader"@en ;
+    rdfs:comment "A character that leads at least one other character."@en .
+
+soc:LoyalFollower a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            soc:Character
+            [ a owl:Restriction ; owl:onProperty soc:serves ; owl:someValuesFrom soc:Character ]
+            [ a owl:Restriction ; owl:onProperty soc:swornTo ; owl:someValuesFrom soc:Character ]
+        )
+    ] ;
+    rdfs:label "loyal follower"@en ;
+    rdfs:comment "A character who both serves and is sworn to another character."@en .

@@ -1,0 +1,161 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+@prefix ev: <https://example.org/krr/story/event#> .
+@prefix soc: <https://purl.org/social/relations/> .
+@prefix loc: <https://example.org/krr/story/location#> .
+@prefix st: <https://example.org/krr/story/time#> .
+@prefix plot: <https://example.org/krr/story/plot#> .
+
+<https://example.org/krr/story/event> a owl:Ontology ;
+    rdfs:label "Story plot ontology – event module"@en ;
+    rdfs:comment "Central event model connecting participants, places, times, items, and stories."@en ;
+    owl:imports <https://purl.org/social/relations/>, <https://example.org/krr/story/location>, <https://example.org/krr/story/time> ;
+    dct:creator "Muhammad Talha with AI assistance" ;
+    dct:created "2026-04-05"^^xsd:date .
+
+ev:Event a owl:Class ;
+    rdfs:label "event"@en ;
+    rdfs:comment "Anything that happens in the story world."@en ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ev:hasParticipant ; owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass soc:Character ] .
+
+ev:MovementEvent a owl:Class ;
+    rdfs:subClassOf ev:Event ;
+    rdfs:label "movement event"@en .
+
+ev:MeetingEvent a owl:Class ;
+    rdfs:subClassOf ev:Event ;
+    rdfs:label "meeting event"@en .
+
+ev:ConflictEvent a owl:Class ;
+    rdfs:subClassOf ev:Event ;
+    rdfs:label "conflict event"@en .
+
+ev:BirthEvent a owl:Class ;
+    rdfs:subClassOf ev:Event ;
+    rdfs:label "birth event"@en .
+
+ev:DeathEvent a owl:Class ;
+    rdfs:subClassOf ev:Event ;
+    rdfs:label "death event"@en .
+
+ev:RevelationEvent a owl:Class ;
+    rdfs:subClassOf ev:Event ;
+    rdfs:label "revelation event"@en .
+
+ev:Journey a owl:Class ;
+    rdfs:subClassOf ev:MovementEvent ;
+    rdfs:label "journey"@en .
+
+ev:Battle a owl:Class ;
+    rdfs:subClassOf ev:ConflictEvent ;
+    rdfs:label "battle"@en .
+
+ev:hasParticipant a owl:ObjectProperty ;
+    rdfs:label "has participant"@en ;
+    rdfs:domain ev:Event ;
+    rdfs:range soc:Character ;
+    owl:inverseOf ev:participatesIn .
+
+ev:participatesIn a owl:ObjectProperty ;
+    rdfs:label "participates in"@en ;
+    rdfs:domain soc:Character ;
+    rdfs:range ev:Event .
+
+ev:hasMainAgent a owl:ObjectProperty ;
+    rdfs:subPropertyOf ev:hasParticipant ;
+    rdfs:label "has main agent"@en ;
+    rdfs:domain ev:Event ;
+    rdfs:range soc:Character .
+
+ev:hasPatient a owl:ObjectProperty ;
+    rdfs:subPropertyOf ev:hasParticipant ;
+    rdfs:label "has patient"@en ;
+    rdfs:domain ev:Event ;
+    rdfs:range soc:Character .
+
+ev:occursAt a owl:ObjectProperty ;
+    rdfs:label "occurs at"@en ;
+    rdfs:domain ev:Event ;
+    rdfs:range loc:Place .
+
+ev:hasSourcePlace a owl:ObjectProperty ;
+    rdfs:subPropertyOf ev:occursAt ;
+    rdfs:label "has source place"@en ;
+    rdfs:domain ev:MovementEvent ;
+    rdfs:range loc:Place .
+
+ev:hasDestinationPlace a owl:ObjectProperty ;
+    rdfs:subPropertyOf ev:occursAt ;
+    rdfs:label "has destination place"@en ;
+    rdfs:domain ev:MovementEvent ;
+    rdfs:range loc:Place .
+
+ev:hasTemporalExtent a owl:ObjectProperty ;
+    rdfs:label "has temporal extent"@en ;
+    rdfs:domain ev:Event ;
+    rdfs:range st:Interval .
+
+ev:beforeEvent a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "before event"@en ;
+    rdfs:domain ev:Event ;
+    rdfs:range ev:Event ;
+    owl:inverseOf ev:afterEvent .
+
+ev:afterEvent a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "after event"@en ;
+    rdfs:domain ev:Event ;
+    rdfs:range ev:Event .
+
+ev:overlapsEvent a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "overlaps event"@en ;
+    rdfs:domain ev:Event ;
+    rdfs:range ev:Event .
+
+ev:subEventOf a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "subevent of"@en ;
+    rdfs:domain ev:Event ;
+    rdfs:range ev:Event ;
+    owl:inverseOf ev:hasSubEvent .
+
+ev:hasSubEvent a owl:ObjectProperty ;
+    rdfs:label "has subevent"@en ;
+    rdfs:domain ev:Event ;
+    rdfs:range ev:Event .
+
+ev:involvesItem a owl:ObjectProperty ;
+    rdfs:label "involves item"@en ;
+    rdfs:domain ev:Event ;
+    rdfs:range owl:Thing .
+
+ev:describedInStory a owl:ObjectProperty ;
+    rdfs:label "described in story"@en ;
+    rdfs:domain ev:Event ;
+    rdfs:range plot:Story .
+
+ev:StoryLocatedEvent a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            ev:Event
+            [ a owl:Restriction ; owl:onProperty ev:occursAt ; owl:someValuesFrom loc:Place ]
+            [ a owl:Restriction ; owl:onProperty ev:hasTemporalExtent ; owl:someValuesFrom st:Interval ]
+        )
+    ] ;
+    rdfs:label "story-located event"@en .
+
+ev:TravelEvent a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            ev:MovementEvent
+            [ a owl:Restriction ; owl:onProperty ev:hasSourcePlace ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass loc:Place ]
+            [ a owl:Restriction ; owl:onProperty ev:hasDestinationPlace ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass loc:Place ]
+        )
+    ] ;
+    rdfs:label "travel event"@en .
+
+ev:ConflictEvent owl:disjointWith ev:BirthEvent, ev:DeathEvent .
